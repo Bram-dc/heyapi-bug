@@ -10,18 +10,34 @@ export type Data = {
     birthDate: Date;
 };
 
-export type GetDataData = {
+export type GetDataCorrectData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/';
+    url: '/correct';
 };
 
-export type GetDataResponses = {
+export type GetDataCorrectResponses = {
     /**
      * Default Response
      */
     200: Data;
 };
 
-export type GetDataResponse = GetDataResponses[keyof GetDataResponses];
+export type GetDataCorrectResponse = GetDataCorrectResponses[keyof GetDataCorrectResponses];
+
+export type GetDataIncorrectData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/incorrect';
+};
+
+export type GetDataIncorrectResponses = {
+    /**
+     * Default Response
+     */
+    200: Data | null;
+};
+
+export type GetDataIncorrectResponse = GetDataIncorrectResponses[keyof GetDataIncorrectResponses];

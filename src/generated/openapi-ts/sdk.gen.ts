@@ -2,8 +2,8 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import { getDataResponseTransformer } from './transformers.gen';
-import type { GetDataData, GetDataResponses } from './types.gen';
+import { getDataCorrectResponseTransformer } from './transformers.gen';
+import type { GetDataCorrectData, GetDataCorrectResponses, GetDataIncorrectData, GetDataIncorrectResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -19,8 +19,10 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
     meta?: Record<string, unknown>;
 };
 
-export const getData = <ThrowOnError extends boolean = false>(options?: Options<GetDataData, ThrowOnError>) => (options?.client ?? client).get<GetDataResponses, unknown, ThrowOnError>({
-    responseTransformer: getDataResponseTransformer,
-    url: '/',
+export const getDataCorrect = <ThrowOnError extends boolean = false>(options?: Options<GetDataCorrectData, ThrowOnError>) => (options?.client ?? client).get<GetDataCorrectResponses, unknown, ThrowOnError>({
+    responseTransformer: getDataCorrectResponseTransformer,
+    url: '/correct',
     ...options
 });
+
+export const getDataIncorrect = <ThrowOnError extends boolean = false>(options?: Options<GetDataIncorrectData, ThrowOnError>) => (options?.client ?? client).get<GetDataIncorrectResponses, unknown, ThrowOnError>({ url: '/incorrect', ...options });
